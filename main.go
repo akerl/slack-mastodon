@@ -1,3 +1,4 @@
+// slack-mastodon posts Mastodon messages to Slack
 package main
 
 import (

@@ -24,6 +24,7 @@ func getStamp() (*viper.Viper, error) {
 	s.SetConfigName("stamp")
 	s.SetConfigType("yml")
 	s.AddConfigPath("$HOME/.config/slack-mastodon")
+	//revive:disable-next-line:unhandled-error
 	s.SafeWriteConfig()
 	err := s.ReadInConfig()
 	return s, err
@@ -82,7 +83,11 @@ func updateRunner(cmd *cobra.Command, _ []string) error { //revive:disable-line 
 				return fmt.Errorf("empty content found: %s", post.ID)
 			}
 		} else {
-			text = fmt.Sprintf("%s (boosted by %s)", post.Reblog.URL, post.Account.Username)
+			text = fmt.Sprintf(
+				"%s (boosted by %s)",
+				post.Reblog.URL,
+				post.Account.Username,
+			)
 		}
 		if verbose {
 			fmt.Println(text)
